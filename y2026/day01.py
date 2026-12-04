@@ -3,12 +3,8 @@ import heapq
 import math
 
 def part1(data: str):
-    nums = [int(line) for line in data.splitlines()]
-    freq = {}
+    freq = count_ids(data)
     maxHeap = []
-
-    for num in nums:
-        freq[num] = freq.get(num, 0) + 1
 
     for num, count in freq.items():
         heapq.heappush(maxHeap, (-count, num))
@@ -26,17 +22,13 @@ def part1(data: str):
     return math.prod(res)
 
 def part2(data: str):
-    nums = [int(line) for line in data.splitlines()]
-    freq = {}
+    freq = count_ids(data)
     minHeap = []
-
-    for num in nums:
-        freq[num] = freq.get(num, 0) + 1
 
     for num, count in freq.items():
         heapq.heappush(minHeap, (count, num))
 
-    # Pop the top 3 from min heap and return the answer
+    # Pop the least common from min heap and return the answer
     i, k = 0, 3
     res = []
 
@@ -47,6 +39,15 @@ def part2(data: str):
         i += 1
 
     return math.prod(res)
+
+def count_ids(data: str) -> dict[int, int]:
+    freq = {}
+
+    for line in data.splitlines():
+        num = int(line)
+        freq[num] = freq.get(num, 0) + 1
+
+    return freq
 
 if __name__ == "__main__":
     data = read_input(1, example=True)
