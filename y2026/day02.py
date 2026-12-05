@@ -27,7 +27,24 @@ def part1(data: str):
     return total
 
 def part2(data: str):
-    pass
+    counts = [0] * 6
+    for ch in data:
+        counts[lookup[ch]] += 1
+
+    current = 0
+    total = 0
+
+    for _ in range(len(data)):
+        for step in range(6):
+            candidate = (current - step) % 6
+
+            if counts[candidate] > 0:
+                counts[candidate] -= 1
+                total += 6 - step
+                current = candidate
+                break
+
+    return total
 
 if __name__ == "__main__":
     data = read_input(2)
