@@ -6,7 +6,9 @@ def part1(data: str):
     return sum(min_period(line) for line in lines)
 
 def part2(data: str):
-    pass
+    lines = data.strip().splitlines()
+
+    return min_period("".join(lines))
 
 def min_period(line):
     n = len(line)
