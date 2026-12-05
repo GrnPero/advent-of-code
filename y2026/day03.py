@@ -1,16 +1,7 @@
 from utils.data_importer import read_input
 
 def part1(data: str):
-    lines = data.strip().splitlines()
-    rows = len(lines)
-    cols = len(lines[0])
-
-    trees = set()
-    for r, line in enumerate(lines):
-        for c, ch in enumerate(line):
-            if ch == "#":
-                trees.add((r, c))
-
+    trees, rows, cols = parse_trees(data)
     count = 0
 
     for r, c in trees:
@@ -26,8 +17,36 @@ def part1(data: str):
 
     return count
 
-def part2(data: str):
-    pass
+def part2(data: str):               
+    trees, _, _ = parse_trees(data)
+    count = 0
+
+    for r1, c1 in trees:
+        for r2, c2 in trees:
+            dr = r2 - r1
+            dc = c2 - c1
+
+            if dc <= 0 or dr < 0:
+                continue
+
+            corner3 = (r2 + dc, c2 - dr)
+            corner4 = (r1 + dc, c1 - dr)
+
+            if corner3 in trees and corner4 in trees:
+                count += 1
+    
+    return count
+
+def parse_trees(data: str):
+    lines = data.strip().splitlines()
+
+    trees = set()
+    for r, line in enumerate(lines):
+        for c, ch in enumerate(line):
+            if ch == "#":
+                trees.add((r, c))
+
+    return trees, len(lines), len(lines[0])
 
 if __name__ == "__main__":
     data = read_input(3)
