@@ -19,7 +19,23 @@ def part1(data: str):
     return sum(seen)
 
 def part2(data: str):
-    pass
+    tokens = [t.strip("[]") for t in data.split() ]
+    buttons = [make_button(t) for t in tokens]
+
+    seen = {0}
+    frontier = {0}
+
+    while frontier:
+        next_frontier = set()
+        for value in frontier:
+            for button in buttons:
+                result = button(value)
+                if result <= 9999:
+                    next_frontier.add(result)
+        frontier = next_frontier - seen
+        seen.update(frontier)
+
+    return sum(seen)
 
 def make_button(token: str):
     if token.startswith("*"):
