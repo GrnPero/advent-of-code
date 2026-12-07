@@ -30,7 +30,7 @@ def grid_positions(graph: dict[int, set[int]]) -> dict[int, tuple[int, int]]:
     corners = [light for light, wires in graph.items() if len(wires) == 2]
     c1 = corners[0]
     d1 = bfs(graph, c1)
-    half = max(d1[c] for c in corners) // 2              # n - 1
+    half = max(d1[c] for c in corners) // 2
     c2 = next(c for c in corners if d1[c] == half)
     d2 = bfs(graph, c2)
 
